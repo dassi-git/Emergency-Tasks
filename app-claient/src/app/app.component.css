@@ -1,0 +1,23 @@
+h2 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+form {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+label {
+  color: #555;
+}
+
+button[type="submit"]:hover {
+  background-color: #1976D2 !important;
+}
+
+.critical-row {
+  background-color: #ffcccc;
+  font-weight: bold;
+}

@@ -1,0 +1,102 @@
+<div class="container">
+  <h1>מערכת ניהול משימות</h1>
+
+  <div style="margin-bottom: 20px; text-align: center;">
+    <button 
+      (click)="loadAllTasks()" 
+      [style.background-color]="!showOnlyCritical ? '#4CAF50' : '#ddd'"
+      [style.color]="!showOnlyCritical ? 'white' : '#333'"
+      style="margin-left: 10px;">
+      הצג את כל המשימות
+    </button>
+    <button 
+      (click)="loadCriticalTasks()"
+      [style.background-color]="showOnlyCritical ? '#f44336' : '#ddd'"
+      [style.color]="showOnlyCritical ? 'white' : '#333'">
+      הצג רק משימות קריטיות
+    </button>
+  </div>
+
+  <div style="overflow-x: auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>מספר</th>
+          <th>תיאור</th>
+          <th>מיקום</th>
+          <th>רמת דחיפות</th>
+          <th>סטטוס</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let task of tasks" [ngStyle]="getRowStyle(task)">
+          <td>{{ task.id }}</td>
+          <td>{{ task.description }}</td>
+          <td>{{ task.location }}</td>
+          <td>
+            <span [style.font-weight]="task.priority === 5 ? 'bold' : 'normal'"
+                  [style.color]="task.priority === 5 ? '#c62828' : 'inherit'">
+              {{ task.priority }}
+            </span>
+          </td>
+          <td>{{ task.isCompleted ? 'הושלם' : 'ממתין' }}</td>
+        </tr>
+        <tr *ngIf="tasks.length === 0">
+          <td colspan="5" style="text-align: center; padding: 20px; color: #999;">
+            אין משימות להצגה
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="form-section">
+    <h2>הוספת משימה חדשה</h2>
+    <form (ngSubmit)="addTask()" style="margin-top: 20px;">
+      <div style="margin-bottom: 15px;">
+        <label for="description" style="display: block; margin-bottom: 5px; font-weight: bold;">תיאור המשימה:</label>
+        <input 
+          type="text" 
+          id="description"
+          [(ngModel)]="newTask.description" 
+          name="description"
+          placeholder="הזן תיאור משימה"
+          style="width: 100%; padding: 10px;"
+          required>
+      </div>
+
+      <div style="margin-bottom: 15px;">
+        <label for="location" style="display: block; margin-bottom: 5px; font-weight: bold;">מיקום:</label>
+        <input 
+          type="text" 
+          id="location"
+          [(ngModel)]="newTask.location" 
+          name="location"
+          placeholder="הזן מיקום"
+          style="width: 100%; padding: 10px;"
+          required>
+      </div>
+
+      <div style="margin-bottom: 15px;">
+        <label for="priority" style="display: block; margin-bottom: 5px; font-weight: bold;">רמת דחיפות:</label>
+        <select 
+          id="priority"
+          [(ngModel)]="newTask.priority" 
+          name="priority"
+          style="width: 100%; padding: 10px;">
+          <option [value]="1">1 - נמוכה</option>
+          <option [value]="2">2</option>
+          <option [value]="3">3 - בינונית</option>
+          <option [value]="4">4</option>
+          <option [value]="5">5 - קריטית</option>
+        </select>
+      </div>
+
+      <button 
+        type="submit"
+        style="background-color: #2196F3; color: white; width: 100%; padding: 12px; font-size: 16px;">
+        הוסף משימה
+      </button>
+    </form>
+  </div>
+</div>
