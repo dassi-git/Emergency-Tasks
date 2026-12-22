@@ -3,5 +3,5 @@ export interface Task {
   description: string;
   location: string;
   priority: number;
-  isCompleted?: boolean;
+  isHandled?: boolean;
 }

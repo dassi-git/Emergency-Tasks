@@ -39,7 +39,7 @@
               {{ task.priority }}
             </span>
           </td>
-          <td>{{ task.isCompleted ? 'הושלם' : 'ממתין' }}</td>
+          <td>{{ task.isHandled ? 'הושלם' : 'ממתין' }}</td>
         </tr>
         <tr *ngIf="tasks.length === 0">
           <td colspan="5" style="text-align: center; padding: 20px; color: #999;">
