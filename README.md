@@ -2,6 +2,8 @@
 
 A small full-stack app for an emergency call center: a list of open tasks, each with a priority from 1 to 5 and a location, plus a view of the urgent ones that still need handling.
 
+![The task list: urgent tasks (priority 5) are highlighted, with a form for adding a new task](docs/tasks.png)
+
 ## Features
 
 - List all tasks, and open a single task by its ID
